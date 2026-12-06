@@ -1,8 +1,8 @@
 // Isi salah satu atau keduanya untuk mengaktifkan pengiriman langsung.
 // Jangan menaruh password, token, atau API key di file publik ini.
 window.PORTFOLIO_CONFIG = {
-  email: "", // Email milik Dhika, contoh format: nama@domain.com
-  whatsapp: "", // Nomor milik Dhika: format internasional, angka saja (62..., tanpa +)
+  email: "dhikafrisco@gmail.com", // Ganti dengan alamat email aktifmu
+  whatsapp: "6281234567890", // Ganti dengan nomor WA-mu (diawali 62 tanpa tanda + atau 0 di depan)
   imageUrl: "https://files.catbox.moe/zjfkkf.jpg", // Link URL foto profil (gambar dari web/URL luar, contoh: https://example.com/foto.jpg)
 
   // GAMBAR PROYEK (PROJECT):
