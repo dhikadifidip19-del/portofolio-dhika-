@@ -3,6 +3,7 @@
 window.PORTFOLIO_CONFIG = {
   email: "dhikafrisco@gmail.com", // Ganti dengan alamat email aktifmu
   whatsapp: "6285733542950", // Ganti dengan nomor WA-mu (diawali 62 tanpa tanda + atau 0 di depan)
+  web3formsKey: "be2b6739-181f-437b-8581-bc929ba796b4",
   imageUrl: "https://files.catbox.moe/zjfkkf.jpg", // Link URL foto profil (gambar dari web/URL luar, contoh: https://example.com/foto.jpg)
 
   // GAMBAR PROYEK (PROJECT):
