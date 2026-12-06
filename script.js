@@ -70,8 +70,8 @@
         image: 'asset/proyek3.png'
       },
       '4': {
-        title: 'Desain Poster (ADOBE ILLUSTRATOR)',
-        description: 'Karya desain poster grafis berbasis vektor yang dibuat menggunakan aplikasi ADOBE ILLUSTRATOR sebagai latihan komposisi warna, tipografi, dan tata letak visual.',
+        title: 'Desain Poster (VectorCraft)',
+        description: 'Karya desain poster grafis berbasis vektor yang dibuat menggunakan aplikasi VectorCraft sebagai latihan komposisi warna, tipografi, dan tata letak visual.',
         url: '#projects',
         label: 'Tutup detail',
         image: 'asset/proyek4.jpg'
@@ -100,8 +100,8 @@
         image: 'asset/proyek3.png'
       },
       '4': {
-        title: 'Poster Design (ADOBE ILLUSTRATOR)',
-        description: 'A vector-based graphic poster design created using the ADOBE ILLUSTRATOR application as practice in color composition, typography, and visual layout.',
+        title: 'Poster Design (VectorCraft)',
+        description: 'A vector-based graphic poster design created using the VectorCraft application as practice in color composition, typography, and visual layout.',
         url: '#projects',
         label: 'Close details',
         image: 'asset/proyek4.jpg'
@@ -228,19 +228,67 @@
     }
   }
 
+  const validWeb3Forms = typeof config.web3formsKey === 'string' && config.web3formsKey.trim().length > 10;
   const validEmail = typeof config.email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(config.email.trim());
   const validWhatsApp = typeof config.whatsapp === 'string' && /^[1-9]\d{7,14}$/.test(config.whatsapp);
-  if (validEmail) channel.add(new Option('Email', 'email'));
-  if (validWhatsApp) channel.add(new Option('WhatsApp', 'whatsapp'));
-  if (validEmail || validWhatsApp) {
-    channel.value = validWhatsApp ? 'whatsapp' : 'email';
-    $('#contact-note').textContent = 'Pesan akan dibuka di aplikasi pilihan Anda. Tinjau dan tekan kirim di aplikasi tersebut.';
+
+  if (validWeb3Forms) {
+    channel.innerHTML = '';
+    channel.add(new Option('Kirim langsung ke Email Dhika', 'direct'));
+    $('#contact-note').textContent = 'Pesan akan langsung terkirim ke email saya tanpa perlu membuka aplikasi lain.';
+  } else {
+    if (validEmail) channel.add(new Option('Email', 'email'));
+    if (validWhatsApp) channel.add(new Option('WhatsApp', 'whatsapp'));
+    if (validEmail || validWhatsApp) {
+      channel.value = validWhatsApp ? 'whatsapp' : 'email';
+      $('#contact-note').textContent = 'Pesan akan dibuka di aplikasi pilihan Anda. Tinjau dan tekan kirim di aplikasi tersebut.';
+    }
   }
 
   $('#contact-form').addEventListener('submit', async e => {
     e.preventDefault();
-    const name = $('#name').value.trim(), email = $('#email').value.trim(), message = $('#message').value.trim(), status = $('#form-status');
-    if (!name || !email || !message) { status.textContent = 'Isi nama, email, dan pesan terlebih dahulu.'; return; }
+    const name = $('#name').value.trim();
+    const email = $('#email').value.trim();
+    const message = $('#message').value.trim();
+    const status = $('#form-status');
+    const submitBtn = e.target.querySelector('button[type="submit"]');
+
+    if (!name || !email || !message) {
+      status.textContent = 'Isi nama, email, dan pesan terlebih dahulu.';
+      return;
+    }
+
+    if (channel.value === 'direct' && validWeb3Forms) {
+      status.textContent = 'Mengirim pesan...';
+      if (submitBtn) submitBtn.disabled = true;
+
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            access_key: config.web3formsKey.trim(),
+            subject: `Pesan Portofolio baru dari ${name}`,
+            from_name: name,
+            email: email,
+            message: message
+          })
+        });
+        const data = await res.json();
+        if (data.success) {
+          status.textContent = 'Terkirim! Pesan Anda sudah langsung masuk ke email Dhika.';
+          e.target.reset();
+        } else {
+          status.textContent = 'Gagal mengirim pesan. Periksa kembali Access Key Web3Forms.';
+        }
+      } catch {
+        status.textContent = 'Gagal terhubung ke jaringan. Pastikan perangkat terhubung ke internet.';
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+      return;
+    }
+
     const text = `Halo Dhika!\n\nNama: ${name}\nEmail: ${email}\n\n${message}`;
     if (channel.value === 'whatsapp' && validWhatsApp) {
       window.open('https://wa.me/' + config.whatsapp + '?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
