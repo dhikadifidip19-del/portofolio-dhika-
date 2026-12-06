@@ -70,8 +70,8 @@
         image: 'asset/proyek3.png'
       },
       '4': {
-        title: 'Desain Poster (VectorCraft)',
-        description: 'Karya desain poster grafis berbasis vektor yang dibuat menggunakan aplikasi VectorCraft sebagai latihan komposisi warna, tipografi, dan tata letak visual.',
+        title: 'Desain Poster (Adobe Illustrator)',
+        description: 'Karya desain poster grafis berbasis vektor yang dibuat menggunakan aplikasi Adobe Illustrator sebagai latihan komposisi warna, tipografi, dan tata letak visual.',
         url: '#projects',
         label: 'Tutup detail',
         image: 'asset/proyek4.jpg'
@@ -100,8 +100,8 @@
         image: 'asset/proyek3.png'
       },
       '4': {
-        title: 'Poster Design (VectorCraft)',
-        description: 'A vector-based graphic poster design created using the VectorCraft application as practice in color composition, typography, and visual layout.',
+        title: 'Poster Design (Adobe Illustrator)',
+        description: 'A vector-based graphic poster design created using the Adobe Illustrator application as practice in color composition, typography, and visual layout.',
         url: '#projects',
         label: 'Close details',
         image: 'asset/proyek4.jpg'
